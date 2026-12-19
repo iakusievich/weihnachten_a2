@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weihnachten weltweit: Traditionen &amp; Geschichten (Deutsch A2)</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS: COZY MINIMALIST CHRISTMAS STUDIO
+       ===================================================================== */
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EFE6;
+      --border: #E2DACB;
+      --border-pine: #C9D6CE;
+      --text: #1F2933;
+      --text-muted: #5C6762;
+      --evergreen: #1B4332;
+      --evergreen-hover: #122E22;
+      --evergreen-soft: #EDF4F0;
+      --cranberry: #9B2226;
+      --cranberry-soft: #FDF2F2;
+      --gold: #C99A2E;
+      --gold-soft: #FCF6E5;
+      --gold-border: #E8D08B;
+      --ok: #1B7A4A;
+      --ok-soft: #ECFDF3;
+      --bad: #B42318;
+      --bad-soft: #FEF3F2;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 2px 8px rgba(27, 67, 50, 0.05);
+      --shadow-md: 0 8px 24px rgba(27, 67, 50, 0.08);
+      --sidebar-w: 280px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =====================================================================
+       SUBTLE FALLING SNOW LAYER (Ambient, Non-Distracting)
+       ===================================================================== */
+    #snowLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      overflow: hidden;
+      display: none;
+    }
+
+    body.snow-on #snowLayer {
+      display: block;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -16px;
+      color: rgba(201, 154, 46, 0.38);
+      font-size: 14px;
+      animation: fall linear infinite;
+      user-select: none;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-20px) translateX(0px) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.75; }
+      90% { opacity: 0.65; }
+      100% { transform: translateY(105vh) translateX(35px) rotate(180deg); opacity: 0; }
+    }
+
+    /* =====================================================================
+       APP SHELL: SIDEBAR + MAIN
+       ===================================================================== */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 14px;
+      flex-shrink: 0;
+      z-index: 40;
+    }
+
+    .brand {
+      padding: 4px 8px 14px 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--evergreen);
+      background: var(--evergreen-soft);
+      border: 1px solid var(--border-pine);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .brand h1 {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      line-height: 1.25;
+      color: var(--evergreen);
+      margin: 0;
+    }
+
+    .brand p {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin: 4px 0 0 0;
+    }
+
+    .progress-wrap {
+      padding: 0 8px 12px 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--evergreen), var(--gold));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .stage-nav {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding-right: 2px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      padding: 7px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-size: 12.2px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+      min-width: 0;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .nav-btn.active {
+      background: var(--evergreen-soft);
+      border-color: var(--border-pine);
+      color: var(--evergreen);
+      font-weight: 700;
+    }
+
+    .nav-num {
+      width: 21px;
+      height: 21px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-btn.active .nav-num {
+      background: var(--evergreen);
+      color: #FFFFFF;
+    }
+
+    .nav-check {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--evergreen);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    /* Toggle Switches */
+    .toggle-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-btn:hover { background: var(--surface-soft); }
+
+    .toggle-btn.on-teacher {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: #7A580D;
+    }
+
+    .toggle-btn.on-snow {
+      background: var(--evergreen-soft);
+      border-color: var(--border-pine);
+      color: var(--evergreen);
+    }
+
+    .pill-switch {
+      width: 32px;
+      height: 18px;
+      border-radius: 999px;
+      background: #CBD5E1;
+      position: relative;
+      transition: background 0.2s ease;
+    }
+
+    .pill-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      transition: transform 0.2s ease;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    .toggle-btn.on-teacher .pill-switch { background: var(--gold); }
+    .toggle-btn.on-snow .pill-switch { background: var(--evergreen); }
+    .toggle-btn.on-teacher .pill-switch::after,
+    .toggle-btn.on-snow .pill-switch::after {
+      transform: translateX(14px);
+    }
+
+    /* Mobile Header */
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .mobile-bar select {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--evergreen);
+      background: var(--bg);
+    }
+
+    /* Main Workspace */
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 28px 34px 80px 34px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .top-bar .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--cranberry);
+      margin-bottom: 4px;
+    }
+
+    .top-bar h2 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.2;
+      color: var(--evergreen);
+      margin: 0 0 4px 0;
+    }
+
+    .top-bar p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Stages */
+    .stage {
+      display: none;
+      animation: fadeUp 0.22s ease;
+    }
+
+    .stage.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stage-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--evergreen);
+      background: var(--evergreen-soft);
+      border: 1px solid var(--border-pine);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .stage-heading {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      color: var(--evergreen);
+      margin: 0 0 14px 0;
+    }
+
+    /* Cards & Surfaces */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-soft {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 17px;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px 0;
+      font-size: 16px;
+      color: var(--evergreen);
+      font-weight: 700;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary { background: var(--evergreen); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--evergreen-hover); }
+    .btn-cranberry { background: var(--cranberry); color: #FFFFFF; }
+    .btn-cranberry:hover { background: #7D1B1E; }
+    .btn-gold { background: var(--gold); color: #FFFFFF; }
+    .btn-gold:hover { background: #A87E20; }
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { background: var(--surface-soft); }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+    }
+    .score-pill.good { background: var(--ok-soft); color: var(--ok); border: 1px solid #A6F4C5; }
+    .score-pill.warn { background: var(--gold-soft); color: #7A580D; border: 1px solid var(--gold-border); }
+
+    /* Teacher Mode Tip Box */
+    .teacher-tip {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-left: 4px solid var(--gold);
+      color: #5C420A;
+      font-size: 13px;
+    }
+    body.teacher-mode .teacher-tip { display: block; }
+
+    /* Inputs */
+    input[type="text"], textarea, select {
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text);
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    input[type="text"]:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--evergreen);
+      background: #FCFDFC;
+    }
+    .inline-input {
+      width: 135px;
+      text-align: center;
+      padding: 4px 8px;
+      margin: 0 2px;
+    }
+    .wide-input { width: 100%; margin-top: 5px; }
+
+    .is-correct { border-color: var(--ok) !important; background: var(--ok-soft) !important; color: #0E5A35 !important; font-weight: 600; }
+    .is-wrong { border-color: var(--bad) !important; background: var(--bad-soft) !important; color: #8A1C13 !important; }
+
+    /* Mia & Lina Badges */
+    .badge-mia {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #FCE7F3;
+      color: #9D174D;
+    }
+    .badge-lina {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #E0F2FE;
+      color: #075985;
+    }
+
+    /* Stage 1: Either / Or */
+    .eo-row {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background: #FFFFFF;
+      margin-bottom: 12px;
+    }
+    .eo-btn {
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .eo-btn.picked-mia { border-color: #BE185D; background: #FCE7F3; color: #831843; }
+    .eo-btn.picked-lina { border-color: #0369A1; background: #E0F2FE; color: #0C4A6E; }
+
+    /* Flip Cards (Stage 2, 3, 8) */
+    .flip-card {
+      border: 1px solid var(--border-pine);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      min-height: 100px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .flip-card:hover { border-color: var(--evergreen); box-shadow: var(--shadow-sm); }
+    .flip-card.revealed { background: var(--evergreen-soft); border-color: var(--evergreen); }
+    .flip-back { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border-pine); font-size: 12.5px; }
+    .flip-card.revealed .flip-back { display: block; }
+    .flip-card.revealed .flip-hint { display: none; }
+
+    /* Stage 5: Jigsaw Reading */
+    .reading-panel {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      font-size: 14.5px;
+      line-height: 1.75;
+    }
+    .reading-panel.mia-panel { border-top: 4px solid #BE185D; }
+    .reading-panel.lina-panel { border-top: 4px solid #0369A1; }
+
+    .hl {
+      border-radius: 4px;
+      padding: 0 2px;
+      transition: background 0.15s ease;
+    }
+    body.show-hl .hl {
+      background: var(--gold-soft);
+      border-bottom: 1.5px solid var(--gold);
+      font-weight: 600;
+    }
+
+    /* Word-bank chips */
+    .chip-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-pine);
+      background: var(--evergreen-soft);
+      color: var(--evergreen);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .chip-btn:hover { background: var(--evergreen); color: #FFFFFF; }
+    .chip-btn.selected-bingo {
+      background: var(--evergreen);
+      color: #FFFFFF;
+      border-color: var(--evergreen);
+    }
+    .chip-btn.bingo-distractor-bad {
+      background: var(--bad-soft);
+      border-color: var(--bad);
+      color: var(--bad);
+    }
+
+    /* Tables */
+    table.cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    table.cmp-table th, table.cmp-table td {
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+      text-align: center;
+    }
+    table.cmp-table th {
+      background: var(--evergreen-soft);
+      color: var(--evergreen);
+      font-weight: 700;
+    }
+    table.cmp-table td:first-child { text-align: left; font-weight: 600; }
+
+    /* True / False */
+    .tf-group { display: inline-flex; gap: 6px; }
+    .tf-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .tf-btn.selected { background: var(--evergreen); color: #FFFFFF; border-color: var(--evergreen); }
+    .tf-btn.ok { background: var(--ok); color: #FFFFFF; border-color: var(--ok); }
+    .tf-btn.bad { background: var(--bad); color: #FFFFFF; border-color: var(--bad); }
+
+    /* Responsive Video Wrapper */
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #0F172A;
+      border: 1px solid var(--border);
+    }
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Stage Pager */
+    .stage-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--evergreen);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      display: none;
+      z-index: 100;
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 920px) {
+      .app-shell { flex-direction: column; }
+      .sidebar { display: none; }
+      .mobile-bar { display: flex; }
+      .main { padding: 18px 16px 64px 16px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .top-bar h2 { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Subtle Falling Snow Layer -->
+  <div id="snowLayer" aria-hidden="true"></div>
+
+  <!-- Mobile Navigation Bar -->
+  <div class="mobile-bar">
+    <select id="mobileStageSelect" onchange="goToStage(Number(this.value))" aria-label="Phase wählen"></select>
+    <button class="btn btn-secondary" onclick="toggleSnow()" style="padding:7px 9px;">❄️</button>
+    <button class="btn btn-secondary" onclick="toggleTeacherMode()" id="mobTeacherBtn" style="padding:7px 10px;font-size:12px;">Keys</button>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sticky Left Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-badge">Deutsch A2 • Mia &amp; Lina</span>
+        <h1>Weihnachten weltweit</h1>
+        <p>Traditionen &amp; Geschichten</p>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Erledigt</span>
+          <span id="doneText">0 / 13</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <nav class="stage-nav" id="sidebarNav" aria-label="13 Unterrichtsphasen"></nav>
+
+      <div class="sidebar-footer">
+        <button class="toggle-btn" id="snowToggleSide" onclick="toggleSnow()" type="button">
+          <span>❄️ Sanfter Schnee</span>
+          <span class="pill-switch"></span>
+        </button>
+        <button class="toggle-btn" id="teacherToggleSide" onclick="toggleTeacherMode()" type="button">
+          <span>🎓 Teacher Mode</span>
+          <span class="pill-switch"></span>
+        </button>
+        <button class="btn btn-secondary" style="width:100%;justify-content:center;font-size:12px;" onclick="resetAll()">
+          ↺ Alles zurücksetzen
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <header class="top-bar">
+        <div>
+          <div class="eyebrow">Interaktive Deutschlektion • Niveau A2 • 2 Schülerinnen</div>
+          <h2>Weihnachten weltweit: Traditionen &amp; Geschichten</h2>
+          <p>Lesen (Jigsaw) • Hörverstehen (Video) • Wortschatz &amp; Sprechen</p>
+        </div>
+        <div class="top-actions">
+          <button class="btn btn-secondary" onclick="toggleSnow()" id="topSnowBtn">❄️ Schnee: Aus</button>
+          <button class="btn btn-secondary" onclick="toggleTeacherMode()" id="topTeacherBtn">🎓 Teacher Mode</button>
+        </div>
+      </header>
+
+      <!-- STAGE 1: WARM-UP -->
+      <section class="stage active" data-stage="1">
+        <span class="stage-tag">Phase 1 von 13 • Warm-up</span>
+        <h3 class="stage-heading">Blitz-Check: Weihnachts-Vibes (Entweder… oder…)</h3>
+
+        <div class="card">
+          <p class="muted" style="margin-top:0;">Klickt eure Wahl an — <span class="badge-mia">Mia</span> und <span class="badge-lina">Lina</span> wählen separat und erzählen kurz, warum!</p>
+          <div id="eitherOrContainer"></div>
+          <div class="teacher-tip">
+            <strong>Teacher Tip:</strong> Keep this warm and playful! Encourage quick 1-sentence reasons (<em>„Ich wähle …, weil …“</em>). No heavy grammar correction yet.
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 2: LEAD-IN -->
+      <section class="stage" data-stage="2">
+        <span class="stage-tag">Phase 2 von 13 • Lead-in</span>
+        <h3 class="stage-heading">Weltreise im Dezember: 3 Geheimnis-Karten</h3>
+
+        <div class="card">
+          <p class="muted" style="margin-top:0;">Klickt auf jedes Land, um einen überraschenden Weihnachts-Fakt aufzudecken!</p>
+          <div class="grid-3">
+            <div class="flip-card" onclick="this.classList.toggle('revealed')">
+              <div style="font-size:28px;">🇯🇵</div>
+              <div style="font-weight:800;color:var(--evergreen);font-size:16px;">Japan</div>
+              <div class="flip-hint muted" style="font-size:12px;">Klicken für Fakt →</div>
+              <div class="flip-back">
+                In Japan ist Weihnachten kein religiöses Fest. Viele essen am 24. Dezember abends <strong>Hähnchen bei KFC</strong> und eine <strong>Erdbeertorte</strong>!
+              </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('revealed')">
+              <div style="font-size:28px;">🇦🇺</div>
+              <div style="font-weight:800;color:var(--evergreen);font-size:16px;">Australien</div>
+              <div class="flip-hint muted" style="font-size:12px;">Klicken für Fakt →</div>
+              <div class="flip-back">
+                Im Dezember ist dort <strong>Sommer</strong>! Viele Familien feiern Weihnachten mit einem <strong>BBQ am Strand</strong> — manchmal surft der Weihnachtsmann!
+              </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('revealed')">
+              <div style="font-size:28px;">🇺🇦 🇩🇪</div>
+              <div style="font-weight:800;color:var(--evergreen);font-size:16px;">Ukraine &amp; Deutschland</div>
+              <div class="flip-hint muted" style="font-size:12px;">Klicken für Fakt →</div>
+              <div class="flip-back">
+                In der Ukraine gibt es traditionell <strong>12 Gerichte &amp; Kutja</strong>. In Deutschland feiert man den <strong>Heiligabend am 24. Dezember</strong> oft ruhig mit Baum und Kerzen.
+              </div>
+            </div>
+          </div>
+
+          <div class="card-soft" style="margin-top:16px;margin-bottom:0;">
+            <strong>💬 Kurze Diskussion:</strong> Welcher Fakt überrascht euch am meisten? Was esst ihr am liebsten zu Weihnachten?
+          </div>
+          <div class="teacher-tip">
+            <strong>Teacher Tip:</strong> Let Mia and Lina react naturally and compare with their own family traditions in Ukraine/Germany.
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 3: VOCABULARY + 3 EXERCISES -->
+      <section class="stage" data-stage="3">
+        <span class="stage-tag">Phase 3 von 13 • Wortschatz &amp; Übungen</span>
+        <h3 class="stage-heading">12 Weihnachts-Wörter im Kontext</h3>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+            <span class="muted">Klicke auf eine Karte: Beispielsatz (A2) + Übersetzung (UA)</span>
+            <button class="btn btn-secondary" onclick="toggleAllFlip('#vocabMainGrid')">Alle umdrehen</button>
+          </div>
+          <div class="grid-3" id="vocabMainGrid"></div>
+        </div>
+
+        <!-- Controlled: Matching -->
+        <div class="card">
+          <h3>A) Controlled: Zuordnung (8 Wörter &amp; Definitionen)</h3>
+          <div class="grid-2" id="matchVocabContainer" style="gap:10px;margin-top:10px;"></div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="checkVocabMatch()">✓ Prüfen</button>
+            <span class="score-pill" id="matchVocabScore">Noch nicht geprüft</span>
+          </div>
+          <div class="teacher-tip">
+            <strong>Key:</strong> 1-c • 2-a • 3-d • 4-b • 5-f • 6-e • 7-h • 8-g.
+          </div>
+        </div>
+
+        <!-- Semi-controlled: Gap-Fill -->
+        <div class="card">
+          <h3>B) Semi-Controlled: Lückentext (8 Sätze)</h3>
+          <p class="muted" style="margin-top:0;">Wortbank: <em>Weihnachtsmarkt • Heiligabend • schmücken • Kerze • Plätzchen • gemütlich • Glühwein • Spaziergang</em></p>
+          <ol style="line-height:2;padding-left:20px;">
+            <li>Am 24. Dezember feiern wir in Deutschland <input type="text" class="inline-input vg-inp" data-ans="Heiligabend" />.</li>
+            <li>Wir <input type="text" class="inline-input vg-inp" data-ans="schmücken" /> den Baum mit Lichtern und Sternen.</li>
+            <li>Auf dem Tisch brennt eine warme <input type="text" class="inline-input vg-inp" data-ans="Kerze" />.</li>
+            <li>Am Wochenende gehen wir auf den <input type="text" class="inline-input vg-inp" data-ans="Weihnachtsmarkt" />.</li>
+            <li>Dort trinken Erwachsene oft heißen <input type="text" class="inline-input vg-inp" data-ans="Glühwein" />.</li>
+            <li>Zu Hause backen wir süße <input type="text" class="inline-input vg-inp" data-ans="Plätzchen" />.</li>
+            <li>Unser Wohnzimmer ist mit Lichtern sehr <input type="text" class="inline-input vg-inp" data-ans="gemütlich" />.</li>
+            <li>Nach dem Essen machen wir einen <input type="text" class="inline-input vg-inp" data-ans="Spaziergang" /> im Schnee.</li>
+          </ol>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="checkVocabGap()">✓ Prüfen</button>
+            <span class="score-pill" id="vocabGapScore">Noch nicht geprüft</span>
+          </div>
+          <div class="teacher-tip">
+            <strong>Key:</strong> Heiligabend • schmücken • Kerze • Weihnachtsmarkt • Glühwein • Plätzchen • gemütlich • Spaziergang.
+          </div>
+        </div>
+
+        <!-- Freer: Mein Dezember-Profil -->
+        <div class="card">
+          <h3>C) Freer: „Mein Dezember-Profil“ (Mia &amp; Lina)</h3>
+          <p class="muted" style="margin-top:0;">Klicke auf einen Wort-Chip, um ihn in das aktive Textfeld einzufügen:</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;" id="profileWordChips"></div>
+          <div class="grid-2">
+            <div class="card-soft" style="margin:0;border-top:3px solid #BE185D;">
+              <span class="badge-mia">Mia</span>
+              <textarea id="miaProfile" rows="4" class="wide-input" onfocus="activeProfileId='miaProfile'" placeholder="Im Dezember gehe ich gern... Wir feiern... Es ist sehr gemütlich..."></textarea>
+            </div>
+            <div class="card-soft" style="margin:0;border-top:3px solid #0369A1;">
+              <span class="badge-lina">Lina</span>
+              <textarea id="linaProfile" rows="4" class="wide-input" onfocus="activeProfileId='linaProfile'" placeholder="Meine liebste Tradition ist... Am Heiligabend..."></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 4: PRE-READING -->
+      <section class="stage" data-stage="4">
+        <span class="stage-tag">Phase 4 von 13 • Pre-reading</span>
+        <h3 class="stage-heading">Wörter &amp; Vermutungen: Rate mal!</h3>
+
+        <div class="card">
+          <p class="muted" style="margin-top:0;">Klickt eure Vermutung an — stimmt sie?</p>
+          <div style="display:flex;flex-direction:column;gap:12px;" id="preReadQuiz"></div>
+          <div class="teacher-tip">
+            <strong>Teacher Tip:</strong> Ask both girls to agree on an answer before clicking!
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 5: READING (JIGSAW) -->
+      <section class="stage" data-stage="5">
+        <span class="stage-tag">Phase 5 von 13 • Reading (Jigsaw)</span>
+        <h3 class="stage-heading">Weihnachten in zwei Welten!</h3>
+
+        <div style="margin-bottom:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;">
+          <span class="muted">Mia liest <strong>Text A</strong> • Lina liest <strong>Text B</strong></span>
+          <button class="btn btn-secondary" onclick="toggleReadingHL()" id="hlToggleBtn">✨ Schlüsselwörter markieren</button>
+        </div>
+
+        <div class="grid-2">
+          <article class="reading-panel mia-panel">
+            <span class="badge-mia" style="margin-bottom:8px;">Text A • für Mia</span>
+            <h3 style="margin:4px 0 10px 0;color:var(--evergreen);">Weihnachten in Australien 🇦🇺</h3>
+            <p>
+              In Australien ist Weihnachten ganz anders als in Europa, weil im Dezember <span class="hl">Sommer</span> ist! Es gibt keinen Schnee, sondern Sonne und warme Temperaturen. Viele Familien <span class="hl">feiern</span> Weihnachten direkt am <span class="hl">Strand</span>.
+            </p>
+            <p>
+              Eine bekannte <span class="hl">Tradition</span> ist eine große <span class="hl">Grillparty (BBQ)</span> mit Fisch, Fleisch und Salat. Kinder warten auf den Weihnachtsmann — manchmal kommt er sogar mit einem <span class="hl">Surfbrett</span> oder einem Boot! Am Abend machen die Menschen einen <span class="hl">Spaziergang</span> und schauen sich die bunten <span class="hl">Lichter auf den Straßen</span> an.
+            </p>
+          </article>
+
+          <article class="reading-panel lina-panel">
+            <span class="badge-lina" style="margin-bottom:8px;">Text B • für Lina</span>
+            <h3 style="margin:4px 0 10px 0;color:var(--evergreen);">Weihnachten in Japan 🇯🇵</h3>
+            <p>
+              In Japan ist Weihnachten kein religiöses Fest, sondern eher ein <span class="hl">romantisches Fest</span> für Paare oder ein schöner Abend mit Freunden. Die Städte sind im Dezember voll mit bunter <span class="hl">Beleuchtung (Illumination)</span>, und viele machen Fotos bei einem <span class="hl">Spaziergang</span>.
+            </p>
+            <p>
+              Eine lustige <span class="hl">Tradition</span> ist das Abendessen bei <span class="hl">KFC</span> — viele Familien bestellen das Hähnchen schon Wochen vorher! Zum Nachtisch gibt es eine berühmte <span class="hl">Weihnachtstorte mit Erdbeeren</span> und weißer Sahne. Die Menschen geben sich kleine <span class="hl">Geschenke</span> und genießen den Abend.
+            </p>
+          </article>
+        </div>
+
+        <div class="teacher-tip">
+          <strong>Teacher Tip:</strong> Give the girls 3–4 minutes to read their own text silently, then jump to Post-reading where they share facts with each other!
+        </div>
+      </section>
+
+      <!-- STAGE 6: POST-READING -->
+      <section class="stage" data-stage="6">
+        <span class="stage-tag">Phase 6 von 13 • Post-reading</span>
+        <h3 class="stage-heading">Vergleich &amp; Richtig / Falsch</h3>
+
+        <div class="card">
+          <h3>A) Wer feiert so? (Australien / Japan / Beide)</h3>
+          <table class="cmp-table" id="cmpTable">
+            <thead>
+              <tr>
+                <th>Fakt / Tradition</th>
+                <th>Australien</th>
+                <th>Japan</th>
+                <th>Beide</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="checkCmpTable()">✓ Prüfen</button>
+            <span class="score-pill" id="cmpScore">Noch nicht geprüft</span>
+          </div>
+          <div class="teacher-tip">
+            <strong>Key:</strong> BBQ am Strand → Australien • KFC → Japan • Bunte Lichter am Abend → Beide • Erdbeertorte → Japan • Spaziergang → Beide • Sommer/kein Schnee → Australien.
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>B) Richtig oder Falsch? (6 Aussagen)</h3>
+          <div id="rfReadingList" style="display:flex;flex-direction:column;gap:9px;margin-top:10px;"></div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="checkRFReading()">✓ Prüfen</button>
+            <span class="score-pill" id="rfReadingScore">Noch nicht geprüft</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 7: SPEAKING 1 -->
+      <section class="stage" data-stage="7">
+        <span class="stage-tag">Phase 7 von 13 • Speaking 1</span>
+        <h3 class="stage-heading">Partner-Talk: Austauschen!</h3>
+
+        <div class="card">
+          <p class="muted" style="margin-top:0;">Mia erzählt Lina kurz von Australien — Lina erzählt Mia kurz von Japan. Benutzt diese Satzanfänge:</p>
+          <div class="grid-3" style="margin-bottom:14px;">
+            <div class="card-soft" style="margin:0;"><strong>„In meinem Text…“</strong><br><span class="muted">feiert man Weihnachten…</span></div>
+            <div class="card-soft" style="margin:0;"><strong>„Das finde ich überraschend, weil…“</strong><br><span class="muted">es dort … gibt.</span></div>
+            <div class="card-soft" style="margin:0;"><strong>„Ich möchte lieber… feiern, weil…“</strong><br><span class="muted">ich … mag.</span></div>
+          </div>
+
+          <label style="font-size:13px;font-weight:700;color:var(--evergreen);">📝 Gemeinsame Notizen (Lehrer/in oder Schülerinnen):</label>
+          <textarea rows="4" class="wide-input" placeholder="Gute Wörter, Ideen oder lustige Sätze aus dem Gespräch..."></textarea>
+        </div>
+      </section>
+
+      <!-- STAGE 8: PRE-LISTENING -->
+      <section class="stage" data-stage="8">
+        <span class="stage-tag">Phase 8 von 13 • Pre-listening</span>
+        <h3 class="stage-heading">Hör-Vorbereitung: „Weihnachten in Deutschland“</h3>
+
+        <div class="card">
+          <h3>🎯 Aufgabe A: Wörter-Bingo (Vorhersage-Check!)</h3>
+          <p class="muted" style="margin-top:0;">Wir schauen gleich ein Video über Weihnachten in <strong>Deutschland</strong>. Klickt die <strong>8 Wörter</strong> an, die ihr wahrscheinlich IM VIDEO hören werdet (2 Wörter passen NICHT zu Deutschland!):</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;" id="bingoGrid"></div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="checkBingo()">✓ Vorhersage prüfen</button>
+            <span class="score-pill" id="bingoScore">0 Wörter gewählt</span>
+          </div>
+          <div class="teacher-tip">
+            <strong>Key:</strong> The 2 distractors are <strong>der Strand</strong> and <strong>das Surfen</strong> (those belong to Australia!). All 8 other words fit Germany.
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <h3 style="margin:0;">🔑 Aufgabe B: 6 Schlüsselwörter aus dem Video</h3>
+            <button class="btn btn-secondary" onclick="toggleAllFlip('#videoVocabGrid')">Alle umdrehen</button>
+          </div>
+          <div class="grid-3" id="videoVocabGrid"></div>
+        </div>
+      </section>
+
+      <!-- STAGE 9: WHILE-LISTENING -->
+      <section class="stage" data-stage="9">
+        <span class="stage-tag">Phase 9 von 13 • While-listening</span>
+        <h3 class="stage-heading">Video: „Ein besonderes Fest – Weihnachten in Deutschland“</h3>
+
+        <div class="card">
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/duDqc1p4-YM"
+              title="Ein besonderes Fest – Weihnachten in Deutschland"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="btn-row" style="justify-content:space-between;">
+            <span class="muted">Falls das Video hier nicht lädt, öffnet es direkt auf YouTube:</span>
+            <a class="btn btn-cranberry" href="https://www.youtube.com/watch?v=duDqc1p4-YM" target="_blank" rel="noopener noreferrer">↗ Auf YouTube öffnen</a>
+          </div>
+        </div>
+
+        <!-- Task A: Timeline Order -->
+        <div class="card">
+          <h3>Aufgabe A: Reihenfolge im Video (1–6 wählen)</h3>
+          <div id="timelineContainer" style="display:flex;flex-direction:column;gap:9px;margin-top:10px;"></div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="checkTimeline()">✓ Prüfen</button>
+            <span class="score-pill" id="timelineScore">Noch nicht geprüft</span>
+          </div>
+          <div class="teacher-tip">
+            <strong>Typical flow:</strong> 1. Im Advent / Weihnachtsmarkt → 2. Glühwein &amp; Lichter → 3. Heiligabend (24. Dezember) → 4. Kartoffelsalat mit Würstchen → 5. Baum mit Kugeln &amp; Sternen → 6. 25. &amp; 26. Dezember ruhig / Gefühl.
+          </div>
+        </div>
+
+        <!-- Task B: Gap-Fill matching video transcript -->
+        <div class="card">
+          <h3>Aufgabe B: Lückentext zum Video (6 Sätze)</h3>
+          <ol style="line-height:2.1;padding-left:20px;">
+            <li>Am <input type="text" class="inline-input wl-inp" style="width:70px;" data-ans="24." /> Dezember ist Heiligabend.</li>
+            <li>Auf dem Weihnachtsmarkt trinkt man heißen Tee oder <input type="text" class="inline-input wl-inp" data-ans="Glühwein" />.</li>
+            <li>Am Abend essen viele Familien <input type="text" class="inline-input wl-inp" data-ans="Kartoffelsalat" /> mit Würstchen.</li>
+            <li>Den Weihnachtsbaum schmückt man mit Lichtern, <input type="text" class="inline-input wl-inp" style="width:105px;" data-ans="Kugeln" /> und <input type="text" class="inline-input wl-inp" style="width:105px;" data-ans="Sternen" />.</li>
+            <li>Am <input type="text" class="inline-input wl-inp" style="width:65px;" data-ans="25." /> und <input type="text" class="inline-input wl-inp" style="width:65px;" data-ans="26." /> Dezember sind die Tage ruhig.</li>
+            <li>Am Ende sagen viele: Weihnachten ist nicht nur ein Fest, sondern auch ein <input type="text" class="inline-input wl-inp" data-ans="Gefühl" />.</li>
+          </ol>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="checkWhileGap()">✓ Prüfen</button>
+            <span class="score-pill" id="wlScore">Noch nicht geprüft</span>
+          </div>
+          <div class="teacher-tip">
+            <strong>Key:</strong> 24. • Glühwein • Kartoffelsalat • Kugeln, Sternen • 25., 26. • Gefühl.
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 10: POST-LISTENING -->
+      <section class="stage" data-stage="10">
+        <span class="stage-tag">Phase 10 von 13 • Post-listening</span>
+        <h3 class="stage-heading">Video-Check &amp; eure Meinung</h3>
+
+        <div class="card">
+          <h3>Richtig oder Falsch? (5 Aussagen zum Video)</h3>
+          <div id="rfVideoList" style="display:flex;flex-direction:column;gap:9px;margin-top:10px;"></div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="checkRFVideo()">✓ Prüfen</button>
+            <span class="score-pill" id="rfVideoScore">Noch nicht geprüft</span>
+          </div>
+          <div class="teacher-tip">
+            <strong>Key:</strong> 1. Richtig • 2. Falsch (viele essen Kartoffelsalat mit Würstchen) • 3. Richtig • 4. Falsch (am 25. und 26. Dezember sind die Tage ruhig) • 5. Richtig.
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>💭 Kurze Reflexion</h3>
+          <p style="margin-top:0;"><strong>„Was hat dir im Video über Deutschland am besten gefallen?“</strong></p>
+          <div class="grid-2">
+            <div>
+              <span class="badge-mia">Mia</span>
+              <textarea rows="2" class="wide-input" placeholder="Mir hat … besonders gefallen, weil…"></textarea>
+            </div>
+            <div>
+              <span class="badge-lina">Lina</span>
+              <textarea rows="2" class="wide-input" placeholder="Ich fand … sehr schön, weil…"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 11: SPEAKING 2 -->
+      <section class="stage" data-stage="11">
+        <span class="stage-tag">Phase 11 von 13 • Speaking 2</span>
+        <h3 class="stage-heading">Mini-Interview: Mein Traum-Weihnachten</h3>
+
+        <div class="card">
+          <p class="muted" style="margin-top:0;">Mia und Lina interviewen sich gegenseitig (Vergleich: Deutschland, Ukraine, Australien &amp; Japan):</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
+            <span class="chip-btn">Ich würde gern in … feiern, weil…</span>
+            <span class="chip-btn">Am besten finde ich…</span>
+            <span class="chip-btn">Das ist anders als in…</span>
+            <span class="chip-btn">Für mich ist Weihnachten ein Gefühl von…</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="card-soft" style="margin:0;"><strong>1.</strong> Wo möchtest du einmal Weihnachten feiern: in Deutschland, Australien oder Japan? Warum?</div>
+            <div class="card-soft" style="margin:0;"><strong>2.</strong> Lieber BBQ am Strand, KFC mit Torte oder Kartoffelsalat mit Würstchen?</div>
+            <div class="card-soft" style="margin:0;"><strong>3.</strong> Wie schmückst du deinen Weihnachtsbaum am liebsten?</div>
+            <div class="card-soft" style="margin:0;"><strong>4.</strong> Was ist für dich wichtiger: große Geschenke oder ruhige Zeit mit Familie?</div>
+            <div class="card-soft" style="margin:0;"><strong>5.</strong> Gehst du gern auf einen Weihnachtsmarkt? Was trinkst/isst du dort?</div>
+            <div class="card-soft" style="margin:0;"><strong>6.</strong> Welche ukrainische Tradition möchtest du deutschen Freunden zeigen?</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 12: WRAP-UP -->
+      <section class="stage" data-stage="12">
+        <span class="stage-tag">Phase 12 von 13 • Wrap-up</span>
+        <h3 class="stage-heading">3-2-1 Weihnachts-Reflexion</h3>
+
+        <div class="grid-2">
+          <div class="card" style="border-top:4px solid #BE185D;">
+            <span class="badge-mia" style="margin-bottom:8px;">Mia’s Reflexion</span>
+            <label style="font-size:13px;font-weight:700;">3 neue Wörter von heute:</label>
+            <input type="text" class="wide-input" style="margin-bottom:10px;" placeholder="1. … 2. … 3. …" />
+            <label style="font-size:13px;font-weight:700;">2 interessante Traditionen aus der Welt:</label>
+            <input type="text" class="wide-input" style="margin-bottom:10px;" placeholder="1. … 2. …" />
+            <label style="font-size:13px;font-weight:700;">1 Sache, die ich an Weihnachten besonders mag:</label>
+            <input type="text" class="wide-input" placeholder="Ich mag…" />
+          </div>
+
+          <div class="card" style="border-top:4px solid #0369A1;">
+            <span class="badge-lina" style="margin-bottom:8px;">Lina’s Reflexion</span>
+            <label style="font-size:13px;font-weight:700;">3 neue Wörter von heute:</label>
+            <input type="text" class="wide-input" style="margin-bottom:10px;" placeholder="1. … 2. … 3. …" />
+            <label style="font-size:13px;font-weight:700;">2 interessante Traditionen aus der Welt:</label>
+            <input type="text" class="wide-input" style="margin-bottom:10px;" placeholder="1. … 2. …" />
+            <label style="font-size:13px;font-weight:700;">1 Sache, die ich an Weihnachten besonders mag:</label>
+            <input type="text" class="wide-input" placeholder="Ich mag…" />
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 13: HOMEWORK -->
+      <section class="stage" data-stage="13">
+        <span class="stage-tag">Phase 13 von 13 • Hausaufgabe</span>
+        <h3 class="stage-heading">Eure Weihnachts-Hausaufgabe</h3>
+
+        <div class="card">
+          <p class="muted" style="margin-top:0;">Wählt <strong>Option A</strong> oder <strong>Option B</strong> (oder macht beide!):</p>
+          <div class="grid-2">
+            <div class="card-soft" style="margin:0;border-left:4px solid var(--evergreen);">
+              <h3 style="margin-top:0;">✍️ Option A: Schreiben</h3>
+              <p style="margin-bottom:0;font-size:14px;">Schreibe <strong>6–8 Sätze</strong> über dein Lieblings-Weihnachtsfest (in deinem Land oder ein Traum-Weihnachten). Benutze mindestens <strong>4 neue Wörter</strong> von heute!</p>
+            </div>
+            <div class="card-soft" style="margin:0;border-left:4px solid var(--cranberry);">
+              <h3 style="margin-top:0;">🎙️ Option B: Sprachnachricht / Reel</h3>
+              <p style="margin-bottom:0;font-size:14px;">Nimm eine kurze Sprachnachricht oder ein kleines Reel auf Deutsch auf (30–45 Sek.): <strong>„Weihnachten in meinem Land“</strong> — was isst, macht und liebt man?</p>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-gold" onclick="copyHomework()">📋 Hausaufgabe kopieren</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Pager -->
+      <div class="stage-pager">
+        <button class="btn btn-secondary" id="prevBtn" onclick="stepStage(-1)">← Zurück</button>
+        <span class="muted" id="pagerInfo" style="font-size:12.5px;font-weight:700;">Phase 1 von 13</span>
+        <button class="btn btn-primary" id="nextBtn" onclick="stepStage(1)">Weiter →</button>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">Kopiert!</div>
+
+  <script>
+    /* =====================================================================
+       NAVIGATION & PROGRESS STEPPER (13 STAGES)
+       ===================================================================== */
+    const STAGES = [
+      "Warm-up: Vibes",
+      "Lead-in: Weltreise",
+      "Wortschatz & Übungen",
+      "Pre-reading",
+      "Reading: Jigsaw",
+      "Post-reading",
+      "Speaking 1",
+      "Pre-listening: Bingo",
+      "While-listening: Video",
+      "Post-listening",
+      "Speaking 2: Interview",
+      "Wrap-up: 3-2-1",
+      "Hausaufgabe"
+    ];
+
+    let currentStage = 1;
+    let activeProfileId = "miaProfile";
+    const doneStages = new Set();
+
+    function initNav() {
+      const nav = document.getElementById("sidebarNav");
+      const mob = document.getElementById("mobileStageSelect");
+      nav.innerHTML = STAGES.map((label, i) => `
+        <div class="nav-item">
+          <input type="checkbox" class="nav-check" id="chk-${i + 1}" onchange="toggleDone(${i + 1}, this.checked)" title="Als erledigt markieren" />
+          <button class="nav-btn ${i === 0 ? 'active' : ''}" data-nav="${i + 1}" onclick="goToStage(${i + 1})">
+            <span class="nav-num">${i + 1}</span>
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${label}</span>
+          </button>
+        </div>
+      `).join("");
+      mob.innerHTML = STAGES.map((label, i) => `<option value="${i + 1}">${i + 1}. ${label}</option>`).join("");
+    }
+
+    function toggleDone(num, checked) {
+      if (checked) doneStages.add(num);
+      else doneStages.delete(num);
+      updateProgress();
+    }
+
+    function updateProgress() {
+      document.getElementById("doneText").textContent = `${doneStages.size} / ${STAGES.length}`;
+      document.getElementById("progressFill").style.width = `${(doneStages.size / STAGES.length) * 100}%`;
+    }
+
+    function goToStage(num) {
+      currentStage = Math.max(1, Math.min(STAGES.length, num));
+      document.querySelectorAll(".stage").forEach(s => {
+        s.classList.toggle("active", Number(s.dataset.stage) === currentStage);
+      });
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", Number(b.dataset.nav) === currentStage);
+      });
+      document.getElementById("mobileStageSelect").value = String(currentStage);
+      document.getElementById("pagerInfo").textContent = `Phase ${currentStage} von ${STAGES.length}`;
+      document.getElementById("prevBtn").disabled = currentStage === 1;
+      document.getElementById("nextBtn").disabled = currentStage === STAGES.length;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function stepStage(delta) {
+      goToStage(currentStage + delta);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2300);
+    }
+
+    function norm(s) {
+      return (s || "").trim().toLowerCase().replace(/[.!?]+$/g, "").replace(/\s+/g, " ");
+    }
+
+    function setScore(id, ok, total) {
+      const el = document.getElementById(id);
+      el.textContent = `${ok} / ${total} richtig`;
+      el.className = "score-pill " + (ok === total ? "good" : "warn");
+    }
+
+    /* =====================================================================
+       SNOW & TEACHER MODE TOGGLES
+       ===================================================================== */
+    function initSnow() {
+      const layer = document.getElementById("snowLayer");
+      const glyphs = ["❄", "❅", "•"];
+      for (let i = 0; i < 24; i++) {
+        const flake = document.createElement("span");
+        flake.className = "snowflake";
+        flake.textContent = glyphs[i % glyphs.length];
+        flake.style.left = `${(i * 4.3) % 100}%`;
+        flake.style.fontSize = `${10 + (i % 4) * 3}px`;
+        flake.style.animationDuration = `${9 + (i % 6) * 2.5}s`;
+        flake.style.animationDelay = `${(i * 0.7) % 8}s`;
+        layer.appendChild(flake);
+      }
+    }
+
+    function toggleSnow() {
+      const on = document.body.classList.toggle("snow-on");
+      document.getElementById("snowToggleSide").classList.toggle("on-snow", on);
+      document.getElementById("topSnowBtn").textContent = on ? "❄️ Schnee: An" : "❄️ Schnee: Aus";
+    }
+
+    function toggleTeacherMode() {
+      const on = document.body.classList.toggle("teacher-mode");
+      document.getElementById("teacherToggleSide").classList.toggle("on-teacher", on);
+      document.getElementById("topTeacherBtn").textContent = on ? "🎓 Teacher: AN" : "🎓 Teacher Mode";
+      document.getElementById("mobTeacherBtn").textContent = on ? "Keys: ON" : "Keys";
+      showToast(on ? "Teacher Mode aktiviert: Lösungen sichtbar" : "Teacher Mode deaktiviert");
+    }
+
+    function toggleAllFlip(selector) {
+      const cards = Array.from(document.querySelectorAll(`${selector} .flip-card`));
+      const open = cards.some(c => !c.classList.contains("revealed"));
+      cards.forEach(c => c.classList.toggle("revealed", open));
+    }
+
+    /* =====================================================================
+       STAGE 1: EITHER / OR
+       ===================================================================== */
+    const eitherOrPairs = [
+      ["🎄 Echter Weihnachtsbaum", "✨ Künstlicher Baum"],
+      ["🍪 Plätzchen backen", "☕ Heiße Schokolade trinken"],
+      ["🎁 Geschenke am 24. Dezember", "🎁 Geschenke am 25. Dezember"],
+      ["❄️ Schnee & Kälte", "🏖️ Weihnachten am Strand"]
+    ];
+
+    function renderEitherOr() {
+      document.getElementById("eitherOrContainer").innerHTML = eitherOrPairs.map((pair, idx) => `
+        <div class="eo-row">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <span style="font-size:12px;font-weight:700;color:var(--text-muted);">FRAGE ${idx + 1}</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="eo-btn" onclick="this.classList.toggle('picked-mia')">${pair[0]}</button>
+              <button type="button" class="eo-btn" onclick="this.classList.toggle('picked-lina')">${pair[1]}</button>
+            </div>
+          </div>
+          <input type="text" class="wide-input" placeholder="Mini-Notiz (Warum?): Mia: ... | Lina: ..." />
+        </div>
+      `).join("");
+    }
+
+    /* =====================================================================
+       STAGE 3: VOCABULARY, MATCHING, GAP-FILL, PROFILE
+       ===================================================================== */
+    const vocabMain = [
+      { w: "der Weihnachtsmarkt", ex: "Im Dezember gehe ich auf den Weihnachtsmarkt.", ua: "різдвяний ярмарок" },
+      { w: "der Heiligabend", ex: "Am 24. Dezember ist Heiligabend.", ua: "Святвечір" },
+      { w: "die Kerze", ex: "Auf dem Tisch brennt eine Kerze.", ua: "свічка" },
+      { w: "der Weihnachtsbaum", ex: "Unser Weihnachtsbaum ist sehr groß.", ua: "різдвяна ялинка" },
+      { w: "schmücken", ex: "Wir schmücken den Baum zusammen.", ua: "прикрашати" },
+      { w: "das Plätzchen", ex: "Wir backen leckere Plätzchen.", ua: "різдвяне печиво" },
+      { w: "das Geschenk", ex: "Sie packt ein Geschenk aus.", ua: "подарунок" },
+      { w: "gemütlich", ex: "Zu Hause ist es warm und gemütlich.", ua: "затишний / затишно" },
+      { w: "der Glühwein", ex: "Erwachsene trinken heißen Glühwein.", ua: "глінтвейн" },
+      { w: "die Tradition", ex: "Jedes Land hat eine schöne Tradition.", ua: "традиція" },
+      { w: "der Spaziergang", ex: "Wir machen einen Spaziergang im Schnee.", ua: "прогулянка" },
+      { w: "feiern", ex: "Wie feierst du Weihnachten?", ua: "святкувати" }
+    ];
+
+    const vocabMatchItems = [
+      { word: "1. der Weihnachtsmarkt", ans: "c" },
+      { word: "2. schmücken", ans: "a" },
+      { word: "3. das Plätzchen", ans: "d" },
+      { word: "4. gemütlich", ans: "b" },
+      { word: "5. das Geschenk", ans: "f" },
+      { word: "6. die Tradition", ans: "e" },
+      { word: "7. der Spaziergang", ans: "h" },
+      { word: "8. feiern", ans: "g" }
+    ];
+
+    const vocabMatchDefs = [
+      { k: "a", t: "a) schön machen (mit Lichtern)" },
+      { k: "b", t: "b) warm, ruhig und schön" },
+      { k: "c", t: "c) Markt mit Lichtern im Dezember" },
+      { k: "d", t: "d) kleines süßes Gebäck" },
+      { k: "e", t: "e) was man jedes Jahr macht" },
+      { k: "f", t: "f) etwas, das man anderen gibt" },
+      { k: "g", t: "g) ein Fest zusammen genießen" },
+      { k: "h", t: "h) draußen langsam gehen" }
+    ];
+
+    function renderVocabMain() {
+      document.getElementById("vocabMainGrid").innerHTML = vocabMain.map(v => `
+        <div class="flip-card" onclick="this.classList.toggle('revealed')">
+          <div style="font-weight:800;color:var(--evergreen);font-size:14px;">${v.w}</div>
+          <div class="flip-hint muted" style="font-size:11px;">Klicken für Beispiel &amp; UA →</div>
+          <div class="flip-back">
+            <div style="font-style:italic;color:var(--text);">${v.ex}</div>
+            <div style="color:var(--cranberry);font-weight:700;margin-top:4px;">UA: ${v.ua}</div>
+          </div>
+        </div>
+      `).join("");
+
+      const opts = `<option value="">--- wählen ---</option>` + vocabMatchDefs.map(d => `<option value="${d.k}">${d.t}</option>`).join("");
+      document.getElementById("matchVocabContainer").innerHTML = vocabMatchItems.map(m => `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface-soft);padding:8px 12px;border-radius:8px;font-size:13px;">
+          <strong>${m.word}</strong>
+          <select class="mv-sel" data-ans="${m.ans}" style="max-width:205px;">${opts}</select>
+        </div>
+      `).join("");
+
+      document.getElementById("profileWordChips").innerHTML = vocabMain.map(v => `
+        <button type="button" class="chip-btn" onclick="insertWord('${v.w}')">+ ${v.w}</button>
+      `).join("");
+    }
+
+    function insertWord(w) {
+      const ta = document.getElementById(activeProfileId);
+      ta.value = ta.value ? `${ta.value} ${w}` : w;
+      ta.focus();
+    }
+
+    function checkVocabMatch() {
+      const sels = document.querySelectorAll(".mv-sel");
+      let ok = 0;
+      sels.forEach(s => {
+        s.classList.remove("is-correct", "is-wrong");
+        if (s.value === s.dataset.ans) { s.classList.add("is-correct"); ok++; }
+        else s.classList.add("is-wrong");
+      });
+      setScore("matchVocabScore", ok, sels.length);
+    }
+
+    function checkVocabGap() {
+      const inps = document.querySelectorAll(".vg-inp");
+      let ok = 0;
+      inps.forEach(i => {
+        i.classList.remove("is-correct", "is-wrong");
+        if (norm(i.value) === norm(i.dataset.ans)) { i.classList.add("is-correct"); ok++; }
+        else i.classList.add("is-wrong");
+      });
+      setScore("vocabGapScore", ok, inps.length);
+    }
+
+    /* =====================================================================
+       STAGE 4: PRE-READING POLL
+       ===================================================================== */
+    const preReadData = [
+      { q: "1. In welchem Land feiert man Weihnachten im Sommer am Strand?", ans: "Australien", opts: ["Japan", "Australien", "Ukraine"] },
+      { q: "2. In welchem Land isst man traditionell 12 Gerichte?", ans: "Ukraine", opts: ["Japan", "Australien", "Ukraine"] },
+      { q: "3. Wo kommt der Weihnachtsmann manchmal mit einem Boot oder Surfbrett?", ans: "Australien", opts: ["Deutschland", "Australien", "Japan"] }
+    ];
+
+    function renderPreRead() {
+      document.getElementById("preReadQuiz").innerHTML = preReadData.map((item, idx) => `
+        <div class="card-soft" style="margin:0;">
+          <div style="font-weight:700;margin-bottom:8px;">${item.q}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            ${item.opts.map(o => `<button type="button" class="tf-btn" onclick="guessPreRead(this, '${o}', '${item.ans}', 'pr-res-${idx}')">${o}</button>`).join("")}
+            <span id="pr-res-${idx}" style="font-size:12.5px;font-weight:700;"></span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function guessPreRead(btn, pick, ans, resId) {
+      const parent = btn.parentElement;
+      parent.querySelectorAll(".tf-btn").forEach(b => b.className = "tf-btn");
+      const ok = pick === ans;
+      btn.classList.add(ok ? "ok" : "bad");
+      const res = document.getElementById(resId);
+      res.textContent = ok ? "✓ Richtig geraten!" : "✗ Noch einmal probieren!";
+      res.style.color = ok ? "var(--ok)" : "var(--bad)";
+    }
+
+    /* =====================================================================
+       STAGE 5 & 6: READING HIGHLIGHTS, COMPARISON TABLE & R/F
+       ===================================================================== */
+    function toggleReadingHL() {
+      const on = document.body.classList.toggle("show-hl");
+      document.getElementById("hlToggleBtn").textContent = on ? "✕ Markierung ausblenden" : "✨ Schlüsselwörter markieren";
+    }
+
+    const cmpRows = [
+      { label: "Grillparty (BBQ) am Strand", ans: "Australien" },
+      { label: "Abendessen bei KFC", ans: "Japan" },
+      { label: "Bunte Lichter auf den Straßen", ans: "Beide" },
+      { label: "Weihnachtstorte mit Erdbeeren", ans: "Japan" },
+      { label: "Spaziergang am Abend", ans: "Beide" },
+      { label: "Sommer & kein Schnee", ans: "Australien" }
+    ];
+
+    function renderCmpTable() {
+      document.querySelector("#cmpTable tbody").innerHTML = cmpRows.map((r, i) => `
+        <tr id="cmp-row-${i}">
+          <td>${r.label}</td>
+          <td><input type="radio" name="cmp-${i}" value="Australien" /></td>
+          <td><input type="radio" name="cmp-${i}" value="Japan" /></td>
+          <td><input type="radio" name="cmp-${i}" value="Beide" /></td>
+        </tr>
+      `).join("");
+    }
+
+    function checkCmpTable() {
+      let ok = 0;
+      cmpRows.forEach((r, i) => {
+        const row = document.getElementById(`cmp-row-${i}`);
+        const picked = row.querySelector("input:checked");
+        row.style.background = "";
+        if (picked && picked.value === r.ans) { row.style.background = "var(--ok-soft)"; ok++; }
+        else row.style.background = "var(--bad-soft)";
+      });
+      setScore("cmpScore", ok, cmpRows.length);
+    }
+
+    const rfReading = [
+      { q: "1. In Australien ist Weihnachten im Winter.", ans: false },
+      { q: "2. In Australien essen viele Familien am Strand.", ans: true },
+      { q: "3. In Japan ist Weihnachten ein romantisches Fest.", ans: true },
+      { q: "4. In Japan bestellt man das Hähnchen bei KFC am Morgen danach.", ans: false },
+      { q: "5. In Japan gibt es eine Weihnachtstorte mit Erdbeeren.", ans: true },
+      { q: "6. In beiden Ländern sehen die Menschen abends schöne Lichter.", ans: true }
+    ];
+    const rfReadingState = {};
+
+    function renderRFList(containerId, data, stateObj, prefix) {
+      document.getElementById(containerId).innerHTML = data.map((r, i) => `
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:9px 12px;border-radius:8px;background:var(--surface-soft);font-size:13.8px;">
+          <span>${r.q}</span>
+          <span class="tf-group">
+            <button type="button" class="tf-btn" id="${prefix}-${i}-t" onclick="pickTF('${prefix}', ${i}, true)">Richtig</button>
+            <button type="button" class="tf-btn" id="${prefix}-${i}-f" onclick="pickTF('${prefix}', ${i}, false)">Falsch</button>
+          </span>
+        </div>
+      `).join("");
+    }
+
+    function pickTF(prefix, i, val) {
+      const state = prefix === "rfr" ? rfReadingState : rfVideoState;
+      state[i] = val;
+      document.getElementById(`${prefix}-${i}-t`).className = "tf-btn" + (val === true ? " selected" : "");
+      document.getElementById(`${prefix}-${i}-f`).className = "tf-btn" + (val === false ? " selected" : "");
+    }
+
+    function checkRFGeneric(data, state, prefix, scoreId) {
+      let ok = 0;
+      data.forEach((r, i) => {
+        const bt = document.getElementById(`${prefix}-${i}-t`);
+        const bf = document.getElementById(`${prefix}-${i}-f`);
+        bt.className = "tf-btn";
+        bf.className = "tf-btn";
+        const val = state[i];
+        if (val === undefined) return;
+        const btn = val ? bt : bf;
+        if (val === r.ans) { btn.classList.add("ok"); ok++; }
+        else btn.classList.add("bad");
+      });
+      setScore(scoreId, ok, data.length);
+    }
+
+    function checkRFReading() { checkRFGeneric(rfReading, rfReadingState, "rfr", "rfReadingScore"); }
+
+    /* =====================================================================
+       STAGE 8: PRE-LISTENING BINGO & KEY VOCAB
+       ===================================================================== */
+    const bingoWords = [
+      { w: "der Weihnachtsmarkt", ok: true },
+      { w: "festlich geschmückt", ok: true },
+      { w: "der Glühwein", ok: true },
+      { w: "die Kugeln und Sterne", ok: true },
+      { w: "Kartoffelsalat mit Würstchen", ok: true },
+      { w: "Heiligabend", ok: true },
+      { w: "die Kirche", ok: true },
+      { w: "die Kerzen", ok: true },
+      { w: "der Strand", ok: false },
+      { w: "das Surfen", ok: false }
+    ];
+
+    const videoVocab = [
+      { w: "festlich geschmückt", ua: "святково прикрашений" },
+      { w: "der Kartoffelsalat mit Würstchen", ua: "картопляний салат із сосисками" },
+      { w: "die Kugel / der Stern", ua: "ялинкова кулька / зірка" },
+      { w: "ruhig", ua: "спокійний / тихий" },
+      { w: "das Gefühl", ua: "почуття / відчуття" },
+      { w: "im Advent", ua: "у період Адвенту (перед Різдвом)" }
+    ];
+
+    function renderPreListening() {
+      document.getElementById("bingoGrid").innerHTML = bingoWords.map(b => `
+        <button type="button" class="chip-btn" data-ok="${b.ok}" onclick="this.classList.toggle('selected-bingo'); updateBingoCount();">${b.w}</button>
+      `).join("");
+
+      document.getElementById("videoVocabGrid").innerHTML = videoVocab.map(v => `
+        <div class="flip-card" style="min-height:80px;" onclick="this.classList.toggle('revealed')">
+          <div style="font-weight:800;color:var(--evergreen);font-size:13.5px;">${v.w}</div>
+          <div class="flip-hint muted" style="font-size:11px;">Klicken → UA</div>
+          <div class="flip-back" style="color:var(--cranberry);font-weight:700;">UA: ${v.ua}</div>
+        </div>
+      `).join("");
+    }
+
+    function updateBingoCount() {
+      const n = document.querySelectorAll("#bingoGrid .selected-bingo").length;
+      document.getElementById("bingoScore").textContent = `${n} Wörter gewählt`;
+    }
+
+    function checkBingo() {
+      const btns = document.querySelectorAll("#bingoGrid .chip-btn");
+      let score = 0;
+      btns.forEach(b => {
+        b.classList.remove("bingo-distractor-bad");
+        const isOk = b.dataset.ok === "true";
+        const picked = b.classList.contains("selected-bingo");
+        if (isOk && picked) score++;
+        if (!isOk && picked) b.classList.add("bingo-distractor-bad");
+      });
+      setScore("bingoScore", score, 8);
+    }
+
+    /* =====================================================================
+       STAGE 9 & 10: WHILE-LISTENING & POST-LISTENING
+       ===================================================================== */
+    const timelineEvents = [
+      { text: "Am 25. und 26. Dezember sind die Tage ruhig — Weihnachten ist auch ein Gefühl.", ans: "6" },
+      { text: "Auf dem Weihnachtsmarkt trinkt man heißen Tee oder Glühwein.", ans: "2" },
+      { text: "Den Weihnachtsbaum schmückt man mit Lichtern, Kugeln und Sternen.", ans: "5" },
+      { text: "Im Advent ist alles festlich geschmückt.", ans: "1" },
+      { text: "Am Abend essen viele Familien Kartoffelsalat mit Würstchen.", ans: "4" },
+      { text: "Am 24. Dezember ist Heiligabend.", ans: "3" }
+    ];
+
+    function renderTimeline() {
+      document.getElementById("timelineContainer").innerHTML = timelineEvents.map(ev => `
+        <div style="display:flex;align-items:center;gap:10px;background:var(--surface-soft);padding:9px 12px;border-radius:8px;font-size:13.5px;">
+          <select class="tl-sel" data-ans="${ev.ans}" style="width:62px;font-weight:700;">
+            <option value="">#</option>
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+            <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+          </select>
+          <span>${ev.text}</span>
+        </div>
+      `).join("");
+    }
+
+    function checkTimeline() {
+      const sels = document.querySelectorAll(".tl-sel");
+      let ok = 0;
+      sels.forEach(s => {
+        s.classList.remove("is-correct", "is-wrong");
+        if (s.value === s.dataset.ans) { s.classList.add("is-correct"); ok++; }
+        else s.classList.add("is-wrong");
+      });
+      setScore("timelineScore", ok, sels.length);
+    }
+
+    function checkWhileGap() {
+      const inps = document.querySelectorAll(".wl-inp");
+      let ok = 0;
+      inps.forEach(i => {
+        i.classList.remove("is-correct", "is-wrong");
+        if (norm(i.value) === norm(i.dataset.ans)) { i.classList.add("is-correct"); ok++; }
+        else i.classList.add("is-wrong");
+      });
+      setScore("wlScore", ok, inps.length);
+    }
+
+    const rfVideo = [
+      { q: "1. In Deutschland ist Heiligabend am 24. Dezember.", ans: true },
+      { q: "2. Alle Familien essen am Abend Pizza oder Sushi.", ans: false },
+      { q: "3. Auf dem Weihnachtsmarkt gibt es heißen Tee und Glühwein.", ans: true },
+      { q: "4. Am 25. und 26. Dezember arbeiten alle normal im Büro.", ans: false },
+      { q: "5. Weihnachten ist in Deutschland nicht nur ein Fest, sondern auch ein Gefühl.", ans: true }
+    ];
+    const rfVideoState = {};
+
+    function checkRFVideo() { checkRFGeneric(rfVideo, rfVideoState, "rfv", "rfVideoScore"); }
+
+    /* =====================================================================
+       HOMEWORK COPY & RESET
+       ===================================================================== */
+    function copyHomework() {
+      const text = `Hausaufgabe (Deutsch A2 – Weihnachten weltweit):\n\nOption A: Schreibe 6–8 Sätze über dein Lieblings-Weihnachtsfest (mind. 4 neue Wörter).\nOption B: Nimm eine kurze Sprachnachricht / ein Reel (30–45 Sek.) auf Deutsch auf: „Weihnachten in meinem Land“.`;
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Hausaufgabe kopiert!");
+      } catch (e) {
+        showToast("Bitte manuell markieren.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function resetAll() {
+      document.querySelectorAll('input[type="text"], textarea').forEach(el => {
+        el.value = "";
+        el.classList.remove("is-correct", "is-wrong");
+      });
+      document.querySelectorAll("select").forEach(sel => {
+        if (sel.id === "mobileStageSelect") return;
+        sel.selectedIndex = 0;
+        sel.classList.remove("is-correct", "is-wrong");
+      });
+      document.querySelectorAll(".score-pill").forEach(sp => {
+        sp.textContent = "Noch nicht geprüft";
+        sp.className = "score-pill";
+      });
+      document.querySelectorAll(".selected-bingo, .bingo-distractor-bad").forEach(b => {
+        b.classList.remove("selected-bingo", "bingo-distractor-bad");
+      });
+      document.querySelectorAll(".flip-card.revealed").forEach(c => c.classList.remove("revealed"));
+      Object.keys(rfReadingState).forEach(k => delete rfReadingState[k]);
+      Object.keys(rfVideoState).forEach(k => delete rfVideoState[k]);
+      renderRFList("rfReadingList", rfReading, rfReadingState, "rfr");
+      renderRFList("rfVideoList", rfVideo, rfVideoState, "rfv");
+      doneStages.clear();
+      document.querySelectorAll(".nav-check").forEach(c => c.checked = false);
+      updateProgress();
+      showToast("Alles zurückgesetzt!");
+    }
+
+    // Boot
+    initNav();
+    initSnow();
+    renderEitherOr();
+    renderVocabMain();
+    renderPreRead();
+    renderCmpTable();
+    renderRFList("rfReadingList", rfReading, rfReadingState, "rfr");
+    renderPreListening();
+    renderTimeline();
+    renderRFList("rfVideoList", rfVideo, rfVideoState, "rfv");
+  </script>
+</body>
+</html>
